@@ -306,6 +306,9 @@ void ImuFilter::madgwickAHRSupdateIMU(float gx, float gy, float gz, float ax,
 
         normalizeQuaternion(s0, s1, s2, s3);
 
+        compensateGyroDrift(q0, q1, q2, q3, s0, s1, s2, s3, dt, zeta_, w_bx_,
+                    w_by_, w_bz_, gx, gy, gz);
+
         // Apply feedback step
         qDot1 -= gain_ * s0;
         qDot2 -= gain_ * s1;
