@@ -43,7 +43,7 @@ class ImuFilter
 
     // **** state variables
     double q0, q1, q2, q3;      // quaternion
-    float w_bx_, w_by_, w_bz_;  //
+    float w_bx_, w_by_, w_bz_;  // imu biases
 
   public:
     void setAlgorithmGain(double gain)
@@ -76,6 +76,13 @@ class ImuFilter
         q1 *= recipNorm;
         q2 *= recipNorm;
         q3 *= recipNorm;
+    }
+
+    void getAngularVelocityBiases(float &wx_bias, float &wy_bias, float &wz_bias)
+    {
+        wx_bias = this->w_bx_;
+        wy_bias = this->w_by_;
+        wz_bias = this->w_bz_;
     }
 
     void setOrientation(double q0, double q1, double q2, double q3)

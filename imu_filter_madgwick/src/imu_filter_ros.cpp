@@ -442,7 +442,9 @@ void ImuFilterMadgwickRos::publishFilteredMsg(
     ImuMsg::ConstSharedPtr imu_msg_raw)
 {
     double q0, q1, q2, q3;
+    float wx_bias, wy_bias, wz_bias;
     filter_.getOrientation(q0, q1, q2, q3);
+    filter_.getAngularVelocityBiases(wx_bias, wy_bias, wz_bias);
     // apply yaw offsets
     applyYawOffset(q0, q1, q2, q3);
 
@@ -453,6 +455,10 @@ void ImuFilterMadgwickRos::publishFilteredMsg(
     imu_msg.orientation.x = q1;
     imu_msg.orientation.y = q2;
     imu_msg.orientation.z = q3;
+
+    imu_msg.angular_velocity.x -= wx_bias;
+    imu_msg.angular_velocity.y -= wy_bias;
+    imu_msg.angular_velocity.z -= wz_bias;
 
     imu_msg.orientation_covariance[0] = orientation_variance_;
     imu_msg.orientation_covariance[1] = 0.0;
